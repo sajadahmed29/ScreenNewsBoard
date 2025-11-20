@@ -457,9 +457,7 @@ header .note{
 </head>
 <body>
 <!-- Audio Section -->
-<audio  loop autoplay src="audio.mp3">
-  متصفحك لا يدعم تشغيل الصوت.
-</audio>
+<audio id="player" autoplay></audio>
 
 
 <!-- ===== Weather (Baghdad) ===== -->
@@ -481,6 +479,40 @@ header .note{
 </section>
 
 <script>
+   
+  const playlist = [
+    "audio1.mp3",
+    "audio2.mp3",
+    "audio3.mp3",
+    "audio4.mp3",
+    "audio5.mp3",
+    "audio6.mp3",
+    "audio7.mp3",
+    "audio8.mp3",
+    "audio9.mp3",
+  ];
+
+  let index = 0;
+  const player = document.getElementById("player");
+
+  
+  player.src = playlist[index];
+  player.play();
+
+  
+  player.addEventListener("ended", () => {
+    index++; 
+
+   
+    if (index >= playlist.length) {
+      index = 0;
+    }
+
+   
+    player.src = playlist[index];
+    player.play();
+  });
+  
 (() => {
   const elBar = document.getElementById('wx-bar');
   const elUpd = document.getElementById('wx-updated');
